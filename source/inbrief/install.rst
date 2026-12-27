@@ -4,30 +4,30 @@
 Downloading and Installing Marx
 *******************************
 
-|marx| is distributed in the form of a compressed tar file and must be
-compiled before it can be used.  This process is fairly painless and
-is something that even those who have never compiled a C program
-before can do.  It is written in ANSI-C (with a few POSIX extensions)
-and is intended to be portable across most 64 bit Unix
-operating systems, as well as MacOSX and CYGWIN.
+You can install |marx| with CIAO using conda or compile it from source.
+Both installation methods use the same parameter files.
 
 
-The short-cut
--------------
+.. _the-short-cut:
 
-.. note::
+Installing with conda
+---------------------
 
-    This is the easiest installation method and is recommended for most users.
-
-`CIAO`_ is now distributed as conda packages. |marx| is provided as one
-of those pre-complied binary packages. If you follow the
-`default instruction for the CIAO installation
-<https://cxc.cfa.harvard.edu/ciao/threads/ciao_install_conda/>`_
-marx is included in that install.
+The recommended way to install |marx| is to follow the
+`CIAO conda installation instructions
+<https://cxc.cfa.harvard.edu/ciao/threads/ciao_install_conda/>`_.
+The default installation includes |marx|. Activate the CIAO environment,
+then skip to :ref:`marx-parameter-setup`.
 
 
-The normal way
---------------
+.. _the-normal-way:
+
+Building from source
+--------------------
+
+|marx| is written in ANSI-C (with a few POSIX extensions) and is intended
+to be portable across most 64-bit Unix operating systems, MacOSX and CYGWIN.
+
 First download |marx| from https://github.com/Chandra-MARX/marx/releases
 and copy it to a directory that has at least a
 couple of hundred megabytes of free disk space.  Note that this
@@ -154,16 +154,8 @@ For e.g. a tcsh shell user add the following line to your ``~/.cshrc`` file::
 
   set path = ( /opt/marx/marx-version/bin /opt/marx/marx-version/lib/marx $path )
 
-As the above indicates, the |marx| data files will be copied to the
-``/opt/marx/marx-version/share/marx/data/`` directory.  |marx| will
-automatically search this directory for calibration files.  Also note
-that the parameter files will be placed under
-``/opt/marx/marx-version/share/marx/pfiles/``.  As a helpful reminder, this
-location is reported when |marx| is invoked as ``marx --help``.
-
-The parameter files are **NOT** automatically loaded by |marx| unless the ``UPARM`` or ``PFILES`` environment variables are set appropriately.  For this
-reason, it is recommended that the user copy these files to the
-directory where the simulation will be performed.
+|marx| automatically searches ``/opt/marx/marx-version/share/marx/data/``
+for calibration data. For parameter files, see :ref:`marx-parameter-setup`.
 
 Apple's ARM architecture (M1/M2 chips)
 --------------------------------------
@@ -179,6 +171,29 @@ before calling the usual::
     %> make install
 
 
+.. _marx-parameter-setup:
+
+Finding the parameter files
+---------------------------
+
+Whether you installed |marx| with conda or built it from source, |marx|
+needs to find ``marx.par`` and the other parameter files. It searches the
+directories specified by ``PFILES`` and ``UPARM``, then the current directory.
+
+To find the parameter files for the version you are using, run::
+
+    marx --help
+
+Look for the directory listed under "marx parameter files may be found in".
+If the files are not already on your parameter search path, change to a
+new simulation directory and copy the files there. For example, if the
+reported directory is ``/opt/marx/6.0.1/share/marx/pfiles/``, run::
+
+    cp /opt/marx/6.0.1/share/marx/pfiles/*.par .
+
+Use the path printed by your own installation in place of the example path.
+
+
 Special cases
 -------------
 For most users, the steps described above are all that is needed. In this section we provide instruction for a few
@@ -187,7 +202,7 @@ special cases that are a little more involved.
 Building marxrsp
 ~~~~~~~~~~~~~~~~
 
-The above procedure will compile the majority of the programs in the
+The source build will compile the majority of the programs in the
 |marx| suite. The exceptions are the :marxtool:`marxrsp` and :marxtool:`rspdump` tools which
 allows users to work with user provided FITS response matrix file (RMF).
 In order to compile :marxtool:`marxrsp` and :marxtool:`rspdump`, you will need to obtain and
